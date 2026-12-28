@@ -277,6 +277,7 @@ struct TaskEditorView: View {
                         }
                     }
                     .padding(16)
+                    .padding(.bottom, 20)
                 }
                 .frame(width: 235)
                 .background(Theme.columnBackground.opacity(0.55))
@@ -305,7 +306,7 @@ struct TaskEditorView: View {
             .padding(.horizontal, 20)
             .padding(.vertical, 12)
         }
-        .frame(width: 720, height: 520)
+        .frame(width: 720, height: 550)
     }
 
     private func sectionLabel(_ title: String) -> some View {

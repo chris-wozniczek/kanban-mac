@@ -25,6 +25,7 @@ struct MainWindowView: View {
 
                 if let project = activeProject {
                     BoardView(project: project, allProjects: projects)
+                        .id(project.id)
                 } else {
                     emptyWorkspaceView
                 }

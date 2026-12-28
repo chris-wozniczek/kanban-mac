@@ -148,6 +148,18 @@ final class KanbanMacTests: XCTestCase {
 
         // Available tags ignores archived tasks
         XCTAssertEqual(BoardService.allTags(in: project), ["docs", "swiftui", "ux"])
+
+        // Exact issue-key search: FB-1 matches FB-1 and does not match FB-10
+        let t10 = TaskItem(title: "Tenth task", column: .inProgress, issueNumber: 10, project: project)
+        project.tasks.append(t10)
+        context.insert(t10)
+
+        let byExactKey = BoardService.filteredTasks(
+            in: project,
+            column: .inProgress,
+            filter: TaskFilter(searchText: "FB-1")
+        )
+        XCTAssertEqual(byExactKey.map(\.id), [t1.id])
     }
 
     func testArchiveDoneAndRestore() throws {

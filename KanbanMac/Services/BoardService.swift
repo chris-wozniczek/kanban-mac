@@ -73,7 +73,9 @@ public enum BoardService {
             if !query.isEmpty {
                 let matchesTitle = task.title.lowercased().contains(query)
                 let matchesNotes = task.notes.lowercased().contains(query)
-                let matchesKey = task.issueKey.lowercased().contains(query)
+                let keyLower = task.issueKey.lowercased()
+                let isFullIssueKeyQuery = query.range(of: #"^[a-z]+-\d+$"#, options: .regularExpression) != nil
+                let matchesKey = isFullIssueKeyQuery ? (keyLower == query) : keyLower.contains(query)
                 let matchesTag = task.tags.contains { $0.lowercased().contains(query) }
                 if !(matchesTitle || matchesNotes || matchesKey || matchesTag) {
                     return false

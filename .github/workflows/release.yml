@@ -1,0 +1,68 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run unit tests
+        run: |
+          xcodebuild test \
+            -project KanbanMac.xcodeproj \
+            -scheme KanbanMac \
+            -destination 'platform=macOS' \
+            -derivedDataPath build/TestDerivedData
+
+      - name: Build universal Release app
+        run: |
+          xcodebuild build \
+            -project KanbanMac.xcodeproj \
+            -scheme KanbanMac \
+            -configuration Release \
+            -destination 'generic/platform=macOS' \
+            ARCHS="arm64 x86_64" \
+            ONLY_ACTIVE_ARCH=NO \
+            -derivedDataPath build/ReleaseDerivedData
+
+      - name: Package Kanban.zip
+        run: |
+          mkdir -p build/release
+          ditto -c -k --sequesterRsrc --keepParent \
+            build/ReleaseDerivedData/Build/Products/Release/Kanban.app \
+            build/release/Kanban.zip
+          shasum -a 256 build/release/Kanban.zip | tee build/release/Kanban.zip.sha256
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          SHA256="$(cut -d' ' -f1 build/release/Kanban.zip.sha256)"
+          NOTES=$(cat <<EOF
+          Native macOS Kanban task manager built with SwiftUI and SwiftData (macOS 14+, Universal binary).
+
+          ### Install with Homebrew
+
+          \`\`\`sh
+          brew tap chris-wozniczek/tap
+          brew trust chris-wozniczek/tap
+          brew install --cask kanban-mac
+          \`\`\`
+
+          ### Checksum
+          - \`Kanban.zip\`: \`${SHA256}\`
+          EOF
+          )
+          gh release create "${GITHUB_REF_NAME}" \
+            build/release/Kanban.zip \
+            build/release/Kanban.zip.sha256 \
+            --title "Kanban ${GITHUB_REF_NAME}" \
+            --notes "$NOTES"

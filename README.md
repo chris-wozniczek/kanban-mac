@@ -2,6 +2,20 @@
 
 Lightweight native macOS Kanban task manager built with SwiftUI and SwiftData (macOS 14+). Designed with an Apple silver/grey aesthetic and Jira/Trello-inspired board ergonomics for personal projects.
 
+## Install
+
+### Homebrew (Recommended)
+
+```sh
+brew tap chris-wozniczek/tap
+brew trust chris-wozniczek/tap
+brew install --cask kanban-mac
+```
+
+Homebrew 7+ requires the `brew trust` line for third-party taps (older Homebrew versions can skip it). The cask installs `Kanban.app` into `/Applications` and clears the quarantine attribute automatically since the app is ad-hoc signed.
+
+You can also download `Kanban.zip` directly from [GitHub Releases](https://github.com/chris-wozniczek/kanban-mac/releases/latest) or build from source below.
+
 ## Features
 
 - **Projects Sidebar (`NavigationSplitView`)**: Create, rename, customize (icon + metallic finish), and delete separate personal project boards.

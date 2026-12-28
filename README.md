@@ -12,9 +12,15 @@ brew trust chris-wozniczek/tap
 brew install --cask kanban-mac
 ```
 
-Homebrew 7+ requires the `brew trust` line for third-party taps (older Homebrew versions can skip it). The cask installs `Kanban.app` into `/Applications` and clears the quarantine attribute automatically since the app is ad-hoc signed.
+Homebrew 7+ requires the `brew trust` line for third-party taps (older Homebrew versions can skip it). The cask installs `Kanban.app` into `/Applications` and clears the quarantine attribute automatically since the app is ad-hoc signed (no Apple Developer ID).
 
-You can also download `Kanban.zip` directly from [GitHub Releases](https://github.com/chris-wozniczek/kanban-mac/releases/latest) or build from source below.
+If macOS still shows a "Not Opened" Gatekeeper warning (or if you downloaded `Kanban.zip` manually from [GitHub Releases](https://github.com/chris-wozniczek/kanban-mac/releases/latest)), run:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/Kanban.app
+```
+
+You can also build from source below.
 
 ## Features
 

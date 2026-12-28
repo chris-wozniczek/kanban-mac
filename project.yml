@@ -1,0 +1,58 @@
+name: KanbanMac
+options:
+  bundleIdPrefix: dev.chriswozniczek
+  deploymentTarget:
+    macOS: "14.0"
+  xcodeVersion: "15.0"
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    ENABLE_HARDENED_RUNTIME: YES
+    CODE_SIGN_STYLE: Automatic
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+
+targets:
+  KanbanMac:
+    type: application
+    platform: macOS
+    sources:
+      - path: KanbanMac
+        excludes:
+          - "**/*.entitlements"
+    settings:
+      base:
+        PRODUCT_NAME: "Kanban"
+        PRODUCT_MODULE_NAME: "KanbanMac"
+        PRODUCT_BUNDLE_IDENTIFIER: dev.chriswozniczek.kanban-mac
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: "Kanban"
+        INFOPLIST_KEY_LSApplicationCategoryType: "public.app-category.productivity"
+        INFOPLIST_KEY_NSHumanReadableCopyright: "Copyright © 2026 Krzysztof Woźniczek"
+        INFOPLIST_KEY_NSPrincipalClass: "NSApplication"
+        ASSETCATALOG_COMPILER_APPICON_NAME: "AppIcon"
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: "AccentColor"
+        CODE_SIGN_ENTITLEMENTS: "KanbanMac/Resources/KanbanMac.entitlements"
+        COMBINE_HIDPI_IMAGES: YES
+    scheme:
+      testTargets:
+        - KanbanMacTests
+
+  KanbanMacTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: KanbanMacTests
+    dependencies:
+      - target: KanbanMac
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.chriswozniczek.kanban-mac.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Kanban.app/Contents/MacOS/Kanban"
+        BUNDLE_LOADER: "$(TEST_HOST)"

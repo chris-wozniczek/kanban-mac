@@ -8,6 +8,9 @@ struct MainWindowView: View {
     private var projects: [Project]
 
     @State private var columnVisibility: NavigationSplitViewVisibility = .all
+#if os(iOS)
+    @State private var preferredCompactColumn: NavigationSplitViewColumn = .detail
+#endif
 
     private var activeProject: Project? {
         appState.selectedProject(from: projects)
@@ -16,27 +19,7 @@ struct MainWindowView: View {
     var body: some View {
         @Bindable var state = appState
 
-        NavigationSplitView(columnVisibility: $columnVisibility) {
-            ProjectSidebarView(projects: projects)
-                .navigationSplitViewColumnWidth(min: 220, ideal: 248, max: 300)
-        } detail: {
-            ZStack(alignment: .bottom) {
-                Theme.boardBackground.ignoresSafeArea()
-
-                if let project = activeProject {
-                    BoardView(project: project, allProjects: projects)
-                        .id(project.id)
-                } else {
-                    emptyWorkspaceView
-                }
-
-                if let toast = appState.toastMessage {
-                    toastBanner(toast)
-                        .transition(.move(edge: .bottom).combined(with: .opacity))
-                        .padding(.bottom, 18)
-                }
-            }
-        }
+        splitView
         .onAppear {
             if appState.selectedProjectID == nil, let first = projects.first {
                 appState.selectedProjectID = first.id
@@ -72,6 +55,56 @@ struct MainWindowView: View {
         }
         .sheet(item: $state.editingProject) { project in
             ProjectEditorSheet(existingProjects: projects, projectToEdit: project)
+        }
+#if os(iOS)
+        .fileExporter(
+            isPresented: $state.isExportPresented,
+            document: appState.pendingExport?.document,
+            contentTypes: appState.pendingExport.map { [$0.contentType] } ?? [],
+            defaultFilename: appState.pendingExport?.filename,
+            onCompletion: appState.finishExport,
+            onCancellation: { appState.pendingExport = nil }
+        )
+#endif
+    }
+
+    @ViewBuilder
+    private var splitView: some View {
+#if os(iOS)
+        NavigationSplitView(columnVisibility: $columnVisibility, preferredCompactColumn: $preferredCompactColumn) {
+            ProjectSidebarView(projects: projects) {
+                preferredCompactColumn = .detail
+            }
+        } detail: {
+            detail
+        }
+#else
+        NavigationSplitView(columnVisibility: $columnVisibility) {
+            ProjectSidebarView(projects: projects)
+                .navigationSplitViewColumnWidth(min: 220, ideal: 248, max: 300)
+        } detail: {
+            detail
+        }
+#endif
+    }
+
+    private var detail: some View {
+        ZStack(alignment: .bottom) {
+            Theme.boardBackground.ignoresSafeArea()
+
+            if let project = activeProject {
+                BoardView(project: project, allProjects: projects)
+                    .id(project.id)
+            } else {
+                emptyWorkspaceView
+            }
+
+            if let toast = appState.toastMessage {
+                toastBanner(toast)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                    .padding(.bottom, 18)
+                    .allowsHitTesting(false)
+            }
         }
     }
 

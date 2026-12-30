@@ -7,6 +7,109 @@ struct BoardView: View {
     let project: Project
     let allProjects: [Project]
 
+#if os(iOS)
+    @State private var selectedColumn: KanbanColumn = .backlog
+
+    var body: some View {
+        VStack(spacing: 8) {
+            FilterBarView(project: project)
+                .padding(.horizontal, 12)
+
+            HStack(spacing: 4) {
+                ForEach(KanbanColumn.allCases) { column in
+                    columnTab(column)
+                }
+            }
+            .padding(4)
+            .background(Theme.columnBackground, in: RoundedRectangle(cornerRadius: 12))
+            .padding(.horizontal, 12)
+
+            TabView(selection: $selectedColumn) {
+                ForEach(KanbanColumn.allCases) { column in
+                    KanbanColumnView(project: project, column: column)
+                        .padding(.horizontal, 12)
+                        .padding(.bottom, 8)
+                        .tag(column)
+                }
+            }
+            .tabViewStyle(.page(indexDisplayMode: .never))
+        }
+        .navigationTitle(project.name)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                Button {
+                    appState.openQuickAdd(column: selectedColumn)
+                } label: {
+                    Label("New Task", systemImage: "plus")
+                }
+
+                Menu {
+                    Button {
+                        appState.isArchivePresented = true
+                    } label: {
+                        Label("Archive", systemImage: "archivebox")
+                    }
+                    Button {
+                        appState.exportProjectAsJSON(project)
+                    } label: {
+                        Label("Export Board as JSON…", systemImage: "curlybraces")
+                    }
+                    Button {
+                        appState.exportProjectAsMarkdown(project)
+                    } label: {
+                        Label("Export Board as Markdown…", systemImage: "doc.text")
+                    }
+                    Button {
+                        appState.exportAllAsJSON(allProjects)
+                    } label: {
+                        Label("Export All Projects (JSON)…", systemImage: "square.and.arrow.up.on.square")
+                    }
+                    Button {
+                        appState.editingProject = project
+                    } label: {
+                        Label("Edit Project", systemImage: "pencil")
+                    }
+                } label: {
+                    Label("Board Actions", systemImage: "ellipsis")
+                }
+            }
+        }
+    }
+
+    private func columnTab(_ column: KanbanColumn) -> some View {
+        let filteredCount = BoardService.filteredTasks(in: project, column: column, filter: appState.filter).count
+        let totalCount = BoardService.orderedTasks(in: project, column: column).count
+        let count = filteredCount == totalCount ? "\(totalCount)" : "\(filteredCount)/\(totalCount)"
+
+        return Button {
+            withAnimation(Theme.snappyAnimation) {
+                selectedColumn = column
+            }
+        } label: {
+            VStack(spacing: 2) {
+                Text(column.title)
+                    .font(.caption.weight(.semibold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.65)
+                Text(count)
+                    .font(.caption2.monospacedDigit())
+                    .foregroundStyle(.secondary)
+            }
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .background(
+                selectedColumn == column ? Theme.controlBackground : Color.clear,
+                in: RoundedRectangle(cornerRadius: 9)
+            )
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(column.title)
+        .accessibilityValue(count)
+        .accessibilityAddTraits(selectedColumn == column ? .isSelected : [])
+    }
+#else
     var body: some View {
         VStack(spacing: 0) {
             headerBar
@@ -177,4 +280,5 @@ struct BoardView: View {
             }
         }
     }
+#endif
 }

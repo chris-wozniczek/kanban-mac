@@ -10,23 +10,46 @@
 		015B1D86CB1DEE1DF2E80E97 /* InlineTaskAddView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F960F124A11D282A212B4B5 /* InlineTaskAddView.swift */; };
 		08B449DC55B74AFE9CD479B2 /* KanbanColumnView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D3A19A650628B9D327E72F1 /* KanbanColumnView.swift */; };
 		0A42DD01A7DD46DEAE5850CE /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56402D8E1C3980A781ED719A /* DesignSystem.swift */; };
+		1840693673F13FE08DC19F3C /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC4752AFEA64817BCD2B8B8D /* AppState.swift */; };
+		1CAF66C97A9DE1A2279990D9 /* TaskEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04E2C8DCD715C1DED0E07AEB /* TaskEditorView.swift */; };
 		22C10182B83FBADD5819F804 /* ArchiveSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95BB465E1BDD5E19E539ADE7 /* ArchiveSheetView.swift */; };
 		2476AEAD1536AB7A6A0608DE /* QuickAddSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE299CFE429CCA26BF9873AA /* QuickAddSheetView.swift */; };
 		280AF66A0FEACCAA9C32D9E1 /* ProjectEditorSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3B912BCB37F03CC8BE47984 /* ProjectEditorSheet.swift */; };
 		2C0E1843F7EE0571A004A29A /* SampleDataSeeder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F04FE72250BB06244D0D8AC /* SampleDataSeeder.swift */; };
 		2D8671460513077A2E144572 /* TaskCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 451BD347BCAB03BD0C0FB2BA /* TaskCardView.swift */; };
+		30C02B673B17A5D4A0E569D5 /* BoardService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6969F9540CB1983BDE1C622D /* BoardService.swift */; };
 		3594CCDBAC8A81A4B40FE4CE /* ProjectSidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25B1EC3D591D0EF326619BE8 /* ProjectSidebarView.swift */; };
+		4CD1AA3F06DB867EF16D5F43 /* TaskCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 451BD347BCAB03BD0C0FB2BA /* TaskCardView.swift */; };
+		4ED856ADE264034A9A80180A /* BoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD5CA725336ACFA1B7F32236 /* BoardView.swift */; };
 		57267CE13190240BBDB94435 /* BoardService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6969F9540CB1983BDE1C622D /* BoardService.swift */; };
+		58793456291974169FB76299 /* QuickAddSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE299CFE429CCA26BF9873AA /* QuickAddSheetView.swift */; };
 		5D780D2D134BB2F3A5091268 /* MainWindowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D74C2089FB79D54A023759B /* MainWindowView.swift */; };
+		6DA12FA91DB846F39506AE17 /* KanbanMacApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F81CD255108C048BB1E075E3 /* KanbanMacApp.swift */; };
 		6FA6689B22366F7BD267CB2F /* MenuBarQuickCaptureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28A3132339EC91D086598F6A /* MenuBarQuickCaptureView.swift */; };
+		72A27A8AB2B593DD9D68F917 /* TaskPriority.swift in Sources */ = {isa = PBXBuildFile; fileRef = 540E1EC389047C277B6E2456 /* TaskPriority.swift */; };
 		77DDCB7809B2D6BB0E5BBB8D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C2B013A809A19FE1B8F68718 /* Assets.xcassets */; };
+		7EF362BD28C5F0335E21EF69 /* KanbanColumn.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D3FCD09483166C6CF568B92 /* KanbanColumn.swift */; };
+		86CBF2A84AE7ECA20331A4B9 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56402D8E1C3980A781ED719A /* DesignSystem.swift */; };
 		87B3E55F78425B7A29CC286E /* FilterBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2F409C41DA0B55D52E305DF /* FilterBarView.swift */; };
+		8C9C1F4B6E77AB2F612E7424 /* MainWindowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D74C2089FB79D54A023759B /* MainWindowView.swift */; };
+		8E5DD6614165D7B3319BFBD2 /* TaskItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC1714EB7163E9B7A3756C13 /* TaskItem.swift */; };
+		9135A1E5B4585DB60D5BEC6E /* ArchiveSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95BB465E1BDD5E19E539ADE7 /* ArchiveSheetView.swift */; };
 		9200675B09D213AD9435C27D /* TaskItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC1714EB7163E9B7A3756C13 /* TaskItem.swift */; };
+		94CF0CBBA1B34711AF5A391E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C2B013A809A19FE1B8F68718 /* Assets.xcassets */; };
 		A403DF532D3DB4459FB9D996 /* BoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD5CA725336ACFA1B7F32236 /* BoardView.swift */; };
+		A74AA37418D78FD13D5EEDA7 /* SampleDataSeeder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F04FE72250BB06244D0D8AC /* SampleDataSeeder.swift */; };
+		AACCD359A53B90BD2D55D223 /* ExportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F499A43B07594D650FA1AB9 /* ExportService.swift */; };
+		BA89659D718DD5CB7BA2AB42 /* KanbanMacTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F87AFE447D7E92AE0A19D302 /* KanbanMacTests.swift */; };
 		BD669DE8D97F3E75E46D7CB3 /* TaskEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04E2C8DCD715C1DED0E07AEB /* TaskEditorView.swift */; };
 		C4B34CDA9FB19DE6B02217F7 /* ExportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F499A43B07594D650FA1AB9 /* ExportService.swift */; };
+		C5D46B7A7D4BA466B3C57336 /* ProjectEditorSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3B912BCB37F03CC8BE47984 /* ProjectEditorSheet.swift */; };
+		CA90B0B5FA10C432B4339EF9 /* InlineTaskAddView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F960F124A11D282A212B4B5 /* InlineTaskAddView.swift */; };
 		D353151E02CCE63655824BD4 /* KanbanColumn.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D3FCD09483166C6CF568B92 /* KanbanColumn.swift */; };
+		DF0196B79F06599330E60772 /* KanbanColumnView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D3A19A650628B9D327E72F1 /* KanbanColumnView.swift */; };
+		EA625E45309A47A71127B389 /* ProjectSidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25B1EC3D591D0EF326619BE8 /* ProjectSidebarView.swift */; };
 		ED4712987E465411796D41B3 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC4752AFEA64817BCD2B8B8D /* AppState.swift */; };
+		ED53B03F01F3B580781D58F4 /* Project.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC8D07664DBD9F446B2A374B /* Project.swift */; };
+		F2D5CE48BA7809BC405CCD7B /* FilterBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2F409C41DA0B55D52E305DF /* FilterBarView.swift */; };
 		F2FD13FE8492BAF702B23CB8 /* TaskPriority.swift in Sources */ = {isa = PBXBuildFile; fileRef = 540E1EC389047C277B6E2456 /* TaskPriority.swift */; };
 		F3E2A795783616401D5C67BF /* KanbanMacApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F81CD255108C048BB1E075E3 /* KanbanMacApp.swift */; };
 		F71E058ED59F968100BE4C37 /* KanbanMacTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F87AFE447D7E92AE0A19D302 /* KanbanMacTests.swift */; };
@@ -41,6 +64,13 @@
 			remoteGlobalIDString = 139DCFCAE226C3B04858E7E6;
 			remoteInfo = KanbanMac;
 		};
+		FC05967FFAD751A205FDFBC6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F40823E29CEE7A063CF62734 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 921DFC20726E7FA631EB6B3A;
+			remoteInfo = KanbanIOS;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
@@ -53,6 +83,7 @@
 		2F960F124A11D282A212B4B5 /* InlineTaskAddView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InlineTaskAddView.swift; sourceTree = "<group>"; };
 		3F499A43B07594D650FA1AB9 /* ExportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportService.swift; sourceTree = "<group>"; };
 		451BD347BCAB03BD0C0FB2BA /* TaskCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskCardView.swift; sourceTree = "<group>"; };
+		4B57EC290BE7BC8A5A21AD3C /* KanbanIOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = KanbanIOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		4D3FCD09483166C6CF568B92 /* KanbanColumn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KanbanColumn.swift; sourceTree = "<group>"; };
 		540E1EC389047C277B6E2456 /* TaskPriority.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskPriority.swift; sourceTree = "<group>"; };
 		56402D8E1C3980A781ED719A /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
@@ -60,6 +91,7 @@
 		6969F9540CB1983BDE1C622D /* BoardService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardService.swift; sourceTree = "<group>"; };
 		8F04FE72250BB06244D0D8AC /* SampleDataSeeder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleDataSeeder.swift; sourceTree = "<group>"; };
 		95BB465E1BDD5E19E539ADE7 /* ArchiveSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveSheetView.swift; sourceTree = "<group>"; };
+		B8D49C6AE677D664993A02E0 /* KanbanIOSTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = KanbanIOSTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C2B013A809A19FE1B8F68718 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		C2F409C41DA0B55D52E305DF /* FilterBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterBarView.swift; sourceTree = "<group>"; };
 		CC8D07664DBD9F446B2A374B /* Project.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Project.swift; sourceTree = "<group>"; };
@@ -190,6 +222,8 @@
 		F1901E4A3FAB5FC70BF252E4 /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				4B57EC290BE7BC8A5A21AD3C /* KanbanIOS.app */,
+				B8D49C6AE677D664993A02E0 /* KanbanIOSTests.xctest */,
 				0CE8FE909CBD21C377F596A1 /* KanbanMac.app */,
 				236110FB16AE852E88C8BB15 /* KanbanMacTests.xctest */,
 			);
@@ -230,6 +264,42 @@
 			productReference = 0CE8FE909CBD21C377F596A1 /* KanbanMac.app */;
 			productType = "com.apple.product-type.application";
 		};
+		921DFC20726E7FA631EB6B3A /* KanbanIOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 153282C768E96DB2EC5C9250 /* Build configuration list for PBXNativeTarget "KanbanIOS" */;
+			buildPhases = (
+				71DF6EC781B155229307488F /* Sources */,
+				D06EF9334A88AA04211DCDD1 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = KanbanIOS;
+			packageProductDependencies = (
+			);
+			productName = KanbanIOS;
+			productReference = 4B57EC290BE7BC8A5A21AD3C /* KanbanIOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B8279B728F6A8CCF1DBD8032 /* KanbanIOSTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0E4C5BAB70BE91CDE65B8EFD /* Build configuration list for PBXNativeTarget "KanbanIOSTests" */;
+			buildPhases = (
+				2B4B80A474A6EB434B6F49FE /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7FA6AABBE4019B21080C43A0 /* PBXTargetDependency */,
+			);
+			name = KanbanIOSTests;
+			packageProductDependencies = (
+			);
+			productName = KanbanIOSTests;
+			productReference = B8D49C6AE677D664993A02E0 /* KanbanIOSTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		CD7551C2774C7769E209E005 /* KanbanMacTests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 3078C53B37F90186F29C57F1 /* Build configuration list for PBXNativeTarget "KanbanMacTests" */;
@@ -261,6 +331,14 @@
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
+					921DFC20726E7FA631EB6B3A = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					B8279B728F6A8CCF1DBD8032 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
 					CD7551C2774C7769E209E005 = {
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
@@ -283,6 +361,8 @@
 			targets = (
 				139DCFCAE226C3B04858E7E6 /* KanbanMac */,
 				CD7551C2774C7769E209E005 /* KanbanMacTests */,
+				921DFC20726E7FA631EB6B3A /* KanbanIOS */,
+				B8279B728F6A8CCF1DBD8032 /* KanbanIOSTests */,
 			);
 		};
 /* End PBXProject section */
@@ -296,9 +376,53 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		D06EF9334A88AA04211DCDD1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				94CF0CBBA1B34711AF5A391E /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		2B4B80A474A6EB434B6F49FE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BA89659D718DD5CB7BA2AB42 /* KanbanMacTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		71DF6EC781B155229307488F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1840693673F13FE08DC19F3C /* AppState.swift in Sources */,
+				9135A1E5B4585DB60D5BEC6E /* ArchiveSheetView.swift in Sources */,
+				30C02B673B17A5D4A0E569D5 /* BoardService.swift in Sources */,
+				4ED856ADE264034A9A80180A /* BoardView.swift in Sources */,
+				86CBF2A84AE7ECA20331A4B9 /* DesignSystem.swift in Sources */,
+				AACCD359A53B90BD2D55D223 /* ExportService.swift in Sources */,
+				F2D5CE48BA7809BC405CCD7B /* FilterBarView.swift in Sources */,
+				CA90B0B5FA10C432B4339EF9 /* InlineTaskAddView.swift in Sources */,
+				7EF362BD28C5F0335E21EF69 /* KanbanColumn.swift in Sources */,
+				DF0196B79F06599330E60772 /* KanbanColumnView.swift in Sources */,
+				6DA12FA91DB846F39506AE17 /* KanbanMacApp.swift in Sources */,
+				8C9C1F4B6E77AB2F612E7424 /* MainWindowView.swift in Sources */,
+				ED53B03F01F3B580781D58F4 /* Project.swift in Sources */,
+				C5D46B7A7D4BA466B3C57336 /* ProjectEditorSheet.swift in Sources */,
+				EA625E45309A47A71127B389 /* ProjectSidebarView.swift in Sources */,
+				58793456291974169FB76299 /* QuickAddSheetView.swift in Sources */,
+				A74AA37418D78FD13D5EEDA7 /* SampleDataSeeder.swift in Sources */,
+				4CD1AA3F06DB867EF16D5F43 /* TaskCardView.swift in Sources */,
+				1CAF66C97A9DE1A2279990D9 /* TaskEditorView.swift in Sources */,
+				8E5DD6614165D7B3319BFBD2 /* TaskItem.swift in Sources */,
+				72A27A8AB2B593DD9D68F917 /* TaskPriority.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		AE5D49A1AC0CADB85502A7BF /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -339,6 +463,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		7FA6AABBE4019B21080C43A0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 921DFC20726E7FA631EB6B3A /* KanbanIOS */;
+			targetProxy = FC05967FFAD751A205FDFBC6 /* PBXContainerItemProxy */;
+		};
 		85F11041FE5C08D36176D689 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 139DCFCAE226C3B04858E7E6 /* KanbanMac */;
@@ -347,6 +476,49 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		2ABE3F622415527FF504BFA8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "dev.chriswozniczek.kanban-ios.tests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Kanban.app/Kanban";
+			};
+			name = Release;
+		};
+		3EC465F040C1B91EEC5AF71F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Kanban;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "dev.chriswozniczek.kanban-ios";
+				PRODUCT_MODULE_NAME = KanbanIOS;
+				PRODUCT_NAME = Kanban;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 		5D710967457BF4C99D99620E /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -361,6 +533,32 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "dev.chriswozniczek.kanban-mac.tests";
 				SDKROOT = macosx;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Kanban.app/Contents/MacOS/Kanban";
+			};
+			name = Release;
+		};
+		605077EF46D12E03C0936663 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Kanban;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "dev.chriswozniczek.kanban-ios";
+				PRODUCT_MODULE_NAME = KanbanIOS;
+				PRODUCT_NAME = Kanban;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};
@@ -431,6 +629,23 @@
 			};
 			name = Release;
 		};
+		A9AC5DCC45022596B0BB2F9E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "dev.chriswozniczek.kanban-ios.tests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Kanban.app/Kanban";
+			};
+			name = Debug;
+		};
 		BC1928335BD80904395A196A /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -486,12 +701,12 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = macosx;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -547,11 +762,11 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = macosx;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
@@ -561,6 +776,24 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		0E4C5BAB70BE91CDE65B8EFD /* Build configuration list for PBXNativeTarget "KanbanIOSTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A9AC5DCC45022596B0BB2F9E /* Debug */,
+				2ABE3F622415527FF504BFA8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		153282C768E96DB2EC5C9250 /* Build configuration list for PBXNativeTarget "KanbanIOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3EC465F040C1B91EEC5AF71F /* Debug */,
+				605077EF46D12E03C0936663 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		3078C53B37F90186F29C57F1 /* Build configuration list for PBXNativeTarget "KanbanMacTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

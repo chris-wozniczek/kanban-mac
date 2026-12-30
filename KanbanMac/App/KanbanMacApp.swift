@@ -18,6 +18,7 @@ struct KanbanMacApp: App {
     }
 
     var body: some Scene {
+#if os(macOS)
         Window("Kanban", id: "main") {
             MainWindowView()
                 .environment(appState)
@@ -37,9 +38,17 @@ struct KanbanMacApp: App {
                 .modelContainer(modelContainer)
         }
         .menuBarExtraStyle(.window)
+#else
+        WindowGroup {
+            MainWindowView()
+                .environment(appState)
+                .modelContainer(modelContainer)
+        }
+#endif
     }
 }
 
+#if os(macOS)
 struct KanbanCommands: Commands {
     let appState: AppState
     let modelContext: ModelContext
@@ -170,3 +179,4 @@ struct KanbanCommands: Commands {
         }
     }
 }
+#endif

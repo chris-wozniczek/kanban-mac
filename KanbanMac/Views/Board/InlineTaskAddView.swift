@@ -21,11 +21,24 @@ struct InlineTaskAddView: View {
                 .onSubmit {
                     submitTask()
                 }
+#if os(macOS)
                 .onExitCommand {
                     onDismiss()
                 }
+#endif
 
             HStack(spacing: 6) {
+#if os(iOS)
+                Picker("Priority", selection: $priority) {
+                    ForEach(TaskPriority.allCases) { level in
+                        Label(level.title, systemImage: level.symbolName).tag(level)
+                    }
+                }
+                .labelsHidden()
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
+                .accessibilityLabel("Priority")
+#else
                 HStack(spacing: 3) {
                     ForEach(TaskPriority.allCases) { level in
                         Button {
@@ -44,12 +57,17 @@ struct InlineTaskAddView: View {
                         .help("Priority: \(level.title)")
                     }
                 }
+#endif
 
                 Spacer()
 
-                Button("Cancel") {
-                    onDismiss()
-                }
+#if os(iOS)
+                Button("Cancel", action: onDismiss)
+                Button("Add", action: submitTask)
+                    .buttonStyle(.borderedProminent)
+                    .disabled(title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+#else
+                Button("Cancel", action: onDismiss)
                 .buttonStyle(.plain)
                 .font(.system(size: 11.5, weight: .medium))
                 .foregroundStyle(.secondary)
@@ -59,6 +77,7 @@ struct InlineTaskAddView: View {
                 }
                 .buttonStyle(PillButtonStyle(prominent: true, tint: project.accentColor))
                 .disabled(title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+#endif
             }
         }
         .padding(10)

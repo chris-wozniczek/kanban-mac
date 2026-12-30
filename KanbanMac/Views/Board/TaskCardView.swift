@@ -64,6 +64,7 @@ struct TaskCardView: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity, alignment: .leading)
 
+#if os(macOS)
                     if isHovered || isSelected {
                         Button {
                             appState.selectedTaskID = task.id
@@ -81,6 +82,7 @@ struct TaskCardView: View {
                         .buttonStyle(.plain)
                         .help("Edit Task (⌘E)")
                     }
+#endif
                 }
 
                 // Compact Markdown note preview
@@ -137,6 +139,9 @@ struct TaskCardView: View {
             .padding(.horizontal, 11)
             .padding(.vertical, 10)
         }
+#if os(iOS)
+        .frame(maxWidth: .infinity, alignment: .leading)
+#endif
         .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
         .background(
             RoundedRectangle(cornerRadius: 9, style: .continuous)
@@ -151,6 +156,13 @@ struct TaskCardView: View {
         )
         .shadow(color: Theme.cardShadow, radius: isHovered ? 6 : 2.5, y: isHovered ? 3 : 1)
         .contentShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+#if os(iOS)
+        .onTapGesture {
+            appState.selectedTaskID = task.id
+            appState.editingTask = task
+        }
+        .accessibilityAddTraits(.isButton)
+#else
         .onHover { hovering in
             withAnimation(.easeOut(duration: 0.14)) {
                 isHovered = hovering
@@ -165,6 +177,7 @@ struct TaskCardView: View {
                 appState.selectedTaskID = task.id
             }
         }
+#endif
         .contextMenu {
             Button {
                 appState.selectedTaskID = task.id

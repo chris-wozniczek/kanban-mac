@@ -31,6 +31,119 @@ struct TaskEditorView: View {
         self._dueDate = State(initialValue: task.dueDate ?? Date())
     }
 
+#if os(iOS)
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Title").font(.headline)
+                        TextField("Task title", text: $title, axis: .vertical)
+                            .font(.title3.weight(.semibold))
+                            .padding(12)
+                            .background(editorBackground)
+                    }
+
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Description (Markdown)").font(.headline)
+                        Picker("Markdown mode", selection: $isPreviewingMarkdown) {
+                            Text("Write").tag(false)
+                            Text("Preview").tag(true)
+                        }
+                        .pickerStyle(.segmented)
+
+                        if isPreviewingMarkdown {
+                            MarkdownPreviewView(markdown: notes)
+                                .padding(12)
+                                .frame(maxWidth: .infinity, minHeight: 160, alignment: .topLeading)
+                                .background(editorBackground)
+                        } else {
+                            TextEditor(text: $notes)
+                                .font(.body.monospaced())
+                                .accessibilityLabel("Markdown description")
+                                .scrollContentBackground(.hidden)
+                                .padding(8)
+                                .frame(minHeight: 160)
+                                .background(editorBackground)
+                        }
+                    }
+
+                    mobileDetails
+                }
+                .padding(16)
+            }
+            .scrollDismissesKeyboard(.interactively)
+            .navigationTitle(task.issueKey)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+                ToolbarItemGroup(placement: .confirmationAction) {
+                    Menu {
+                        Button("Archive Task", systemImage: "archivebox", action: archiveTask)
+                        Button("Delete Task", systemImage: "trash", role: .destructive, action: deleteTask)
+                    } label: {
+                        Label("Task Actions", systemImage: "ellipsis")
+                    }
+                    Button("Save", action: saveAndDismiss)
+                }
+            }
+        }
+    }
+
+    private var mobileDetails: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Details").font(.headline)
+            LabeledContent("Status") {
+                Picker("Status", selection: $column) {
+                    ForEach(KanbanColumn.allCases) { option in
+                        Text(option.title).tag(option)
+                    }
+                }
+                .labelsHidden()
+                .accessibilityLabel("Status")
+            }
+            LabeledContent("Priority") {
+                Picker("Priority", selection: $priority) {
+                    ForEach(TaskPriority.allCases) { option in
+                        Label(option.title, systemImage: option.symbolName).tag(option)
+                    }
+                }
+                .labelsHidden()
+                .accessibilityLabel("Priority")
+            }
+            Toggle("Due Date", isOn: $hasDueDate)
+            if hasDueDate {
+                DatePicker("Date", selection: $dueDate, displayedComponents: .date)
+            }
+            Text("Labels").font(.subheadline.weight(.semibold))
+            if !tags.isEmpty {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 92))], alignment: .leading) {
+                    ForEach(tags, id: \.self) { tag in
+                        TagChipView(tag: tag, removable: true) {
+                            tags.removeAll { $0 == tag }
+                        }
+                    }
+                }
+            }
+            HStack {
+                TextField("Add label", text: $newTagInput)
+                    .textFieldStyle(.roundedBorder)
+                    .submitLabel(.done)
+                    .onSubmit(addTagFromInput)
+                Button("Add", action: addTagFromInput)
+                    .disabled(newTagInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            }
+            Text("Created \(task.createdAt.formatted(date: .abbreviated, time: .omitted))")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+            Text("Updated \(task.updatedAt.formatted(date: .abbreviated, time: .shortened))")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+        }
+    }
+#else
     var body: some View {
         VStack(spacing: 0) {
             // Top breadcrumb bar (Jira style)
@@ -336,6 +449,7 @@ struct TaskEditorView: View {
         }
         .buttonStyle(.plain)
     }
+#endif
 
     private var editorBackground: some View {
         RoundedRectangle(cornerRadius: 9, style: .continuous)

@@ -1,67 +1,74 @@
+#if os(macOS)
 import AppKit
+private typealias PlatformColor = NSColor
+#else
+import UIKit
+private typealias PlatformColor = UIColor
+#endif
 import SwiftUI
 
 public enum Theme {
-    public static let boardBackground = Color(nsColor: NSColor(name: nil) { appearance in
-        appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
-            ? NSColor(red: 0.082, green: 0.085, blue: 0.094, alpha: 1.0)
-            : NSColor(red: 0.925, green: 0.930, blue: 0.941, alpha: 1.0)
-    })
+    public static let boardBackground = adaptiveColor(
+        light: .init(red: 0.925, green: 0.930, blue: 0.941, alpha: 1.0),
+        dark: .init(red: 0.082, green: 0.085, blue: 0.094, alpha: 1.0)
+    )
 
-    public static let columnBackground = Color(nsColor: NSColor(name: nil) { appearance in
-        appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
-            ? NSColor(red: 0.114, green: 0.118, blue: 0.130, alpha: 0.94)
-            : NSColor(red: 0.886, green: 0.892, blue: 0.906, alpha: 0.78)
-    })
+    public static let columnBackground = adaptiveColor(
+        light: .init(red: 0.886, green: 0.892, blue: 0.906, alpha: 0.78),
+        dark: .init(red: 0.114, green: 0.118, blue: 0.130, alpha: 0.94)
+    )
 
-    public static let columnDropHighlight = Color(nsColor: NSColor(name: nil) { appearance in
-        appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
-            ? NSColor(red: 0.155, green: 0.161, blue: 0.178, alpha: 0.96)
-            : NSColor(red: 0.845, green: 0.855, blue: 0.875, alpha: 0.88)
-    })
+    public static let columnDropHighlight = adaptiveColor(
+        light: .init(red: 0.845, green: 0.855, blue: 0.875, alpha: 0.88),
+        dark: .init(red: 0.155, green: 0.161, blue: 0.178, alpha: 0.96)
+    )
 
-    public static let cardBackground = Color(nsColor: NSColor(name: nil) { appearance in
-        appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
-            ? NSColor(red: 0.149, green: 0.154, blue: 0.170, alpha: 1.0)
-            : NSColor(red: 0.988, green: 0.990, blue: 0.994, alpha: 1.0)
-    })
+    public static let cardBackground = adaptiveColor(
+        light: .init(red: 0.988, green: 0.990, blue: 0.994, alpha: 1.0),
+        dark: .init(red: 0.149, green: 0.154, blue: 0.170, alpha: 1.0)
+    )
 
-    public static let cardHoverBackground = Color(nsColor: NSColor(name: nil) { appearance in
-        appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
-            ? NSColor(red: 0.174, green: 0.180, blue: 0.198, alpha: 1.0)
-            : NSColor(red: 1.0, green: 1.0, blue: 1.0, alpha: 1.0)
-    })
+    public static let cardHoverBackground = adaptiveColor(
+        light: .init(red: 1.0, green: 1.0, blue: 1.0, alpha: 1.0),
+        dark: .init(red: 0.174, green: 0.180, blue: 0.198, alpha: 1.0)
+    )
 
-    public static let controlBackground = Color(nsColor: NSColor(name: nil) { appearance in
-        appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
-            ? NSColor(red: 0.155, green: 0.160, blue: 0.176, alpha: 1.0)
-            : NSColor(red: 0.968, green: 0.971, blue: 0.978, alpha: 0.95)
-    })
+    public static let controlBackground = adaptiveColor(
+        light: .init(red: 0.968, green: 0.971, blue: 0.978, alpha: 0.95),
+        dark: .init(red: 0.155, green: 0.160, blue: 0.176, alpha: 1.0)
+    )
 
-    public static let prominentButtonFill = Color(nsColor: NSColor(name: nil) { appearance in
-        appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
-            ? NSColor(red: 0.88, green: 0.89, blue: 0.91, alpha: 1.0)
-            : NSColor(red: 0.18, green: 0.19, blue: 0.22, alpha: 1.0)
-    })
+    public static let prominentButtonFill = adaptiveColor(
+        light: .init(red: 0.18, green: 0.19, blue: 0.22, alpha: 1.0),
+        dark: .init(red: 0.88, green: 0.89, blue: 0.91, alpha: 1.0)
+    )
 
-    public static let prominentButtonText = Color(nsColor: NSColor(name: nil) { appearance in
-        appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
-            ? NSColor(red: 0.08, green: 0.09, blue: 0.10, alpha: 1.0)
-            : NSColor(red: 0.98, green: 0.985, blue: 0.99, alpha: 1.0)
-    })
+    public static let prominentButtonText = adaptiveColor(
+        light: .init(red: 0.98, green: 0.985, blue: 0.99, alpha: 1.0),
+        dark: .init(red: 0.08, green: 0.09, blue: 0.10, alpha: 1.0)
+    )
 
-    public static let hairlineBorder = Color(nsColor: NSColor(name: nil) { appearance in
-        appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
-            ? NSColor.white.withAlphaComponent(0.085)
-            : NSColor.black.withAlphaComponent(0.085)
-    })
+    public static let hairlineBorder = adaptiveColor(
+        light: .black.withAlphaComponent(0.085),
+        dark: .white.withAlphaComponent(0.085)
+    )
 
-    public static let cardShadow = Color(nsColor: NSColor(name: nil) { appearance in
-        appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
-            ? NSColor.black.withAlphaComponent(0.36)
-            : NSColor.black.withAlphaComponent(0.055)
-    })
+    public static let cardShadow = adaptiveColor(
+        light: .black.withAlphaComponent(0.055),
+        dark: .black.withAlphaComponent(0.36)
+    )
 
+    private static func adaptiveColor(light: PlatformColor, dark: PlatformColor) -> Color {
+#if os(macOS)
+        Color(nsColor: NSColor(name: nil) { appearance in
+            appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? dark : light
+        })
+#else
+        Color(uiColor: UIColor { traits in
+            traits.userInterfaceStyle == .dark ? dark : light
+        })
+#endif
+    }
     public static let springAnimation = Animation.spring(response: 0.28, dampingFraction: 0.84)
     public static let snappyAnimation = Animation.snappy(duration: 0.22)
 }

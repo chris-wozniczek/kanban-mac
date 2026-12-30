@@ -5,6 +5,9 @@ struct ProjectSidebarView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(AppState.self) private var appState
     let projects: [Project]
+#if os(iOS)
+    let onSelect: () -> Void
+#endif
 
     @State private var projectPendingDelete: Project?
     @State private var hoveredProjectID: UUID?
@@ -15,6 +18,7 @@ struct ProjectSidebarView: View {
 
     var body: some View {
         VStack(spacing: 0) {
+#if os(macOS)
             HStack {
                 Text("PROJECTS")
                     .font(.system(size: 10.5, weight: .semibold))
@@ -39,6 +43,7 @@ struct ProjectSidebarView: View {
             .padding(.horizontal, 14)
             .padding(.top, 10)
             .padding(.bottom, 8)
+#endif
 
             ScrollView {
                 LazyVStack(spacing: 3) {
@@ -67,15 +72,27 @@ struct ProjectSidebarView: View {
                     Spacer()
                 }
 
+#if os(macOS)
                 HStack(spacing: 8) {
                     shortcutHint("⌘N", "Add")
                     shortcutHint("⌘F", "Filter")
                     shortcutHint("⌘1-4", "Move")
                 }
+#endif
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 10)
         }
+#if os(iOS)
+        .navigationTitle("Projects")
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("New Project", systemImage: "plus") {
+                    appState.isNewProjectPresented = true
+                }
+            }
+        }
+#endif
         .alert(
             "Delete \"\(projectPendingDelete?.name ?? "")\"?",
             isPresented: Binding(
@@ -107,6 +124,9 @@ struct ProjectSidebarView: View {
                 appState.selectedTaskID = nil
                 appState.filter.clear()
             }
+#if os(iOS)
+            onSelect()
+#endif
         } label: {
             HStack(spacing: 9) {
                 ZStack {
@@ -139,6 +159,9 @@ struct ProjectSidebarView: View {
             }
             .padding(.horizontal, 8)
             .padding(.vertical, 6)
+#if os(iOS)
+            .frame(minHeight: 48)
+#endif
             .background(
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
                     .fill(
@@ -150,9 +173,11 @@ struct ProjectSidebarView: View {
             .contentShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
         }
         .buttonStyle(.plain)
+#if os(macOS)
         .onHover { hovering in
             hoveredProjectID = hovering ? project.id : (hoveredProjectID == project.id ? nil : hoveredProjectID)
         }
+#endif
         .contextMenu {
             Button {
                 appState.editingProject = project

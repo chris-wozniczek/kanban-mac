@@ -1,3 +1,4 @@
+#if os(macOS)
 import AppKit
 import SwiftData
 import SwiftUI
@@ -295,3 +296,4 @@ struct MenuBarQuickCaptureView: View {
         }
     }
 }
+#endif

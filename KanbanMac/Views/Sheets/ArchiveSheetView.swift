@@ -11,6 +11,50 @@ struct ArchiveSheetView: View {
         project.archivedTasks
     }
 
+#if os(iOS)
+    var body: some View {
+        NavigationStack {
+            Group {
+                if archived.isEmpty {
+                    ContentUnavailableView(
+                        "No Archived Tasks",
+                        systemImage: "archivebox",
+                        description: Text("Archive a task from its card, or archive all completed tasks from Done.")
+                    )
+                } else {
+                    List(archived) { task in
+                        HStack {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(task.title).font(.headline)
+                                PriorityPillView(priority: task.priority, compact: true)
+                            }
+                            Spacer()
+                            Button("Restore") { restore(task) }
+                                .buttonStyle(.bordered)
+                        }
+                        .swipeActions(allowsFullSwipe: false) {
+                            Button("Delete", systemImage: "trash", role: .destructive) {
+                                delete(task)
+                            }
+                        }
+                    }
+                }
+            }
+            .navigationTitle("Archive")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                if !archived.isEmpty {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Clear All", role: .destructive, action: clearAllArchived)
+                    }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { dismiss() }
+                }
+            }
+        }
+    }
+#else
     var body: some View {
         VStack(spacing: 0) {
             HStack {
@@ -83,19 +127,12 @@ struct ArchiveSheetView: View {
                                 Spacer()
 
                                 Button("Restore") {
-                                    withAnimation(Theme.springAnimation) {
-                                        BoardService.restoreTask(task, to: .done, in: project)
-                                        try? modelContext.save()
-                                    }
-                                    appState.showToast("Restored \"\(task.title)\"")
+                                    restore(task)
                                 }
                                 .buttonStyle(PillButtonStyle())
 
                                 Button(role: .destructive) {
-                                    withAnimation(Theme.springAnimation) {
-                                        BoardService.deleteTask(task, context: modelContext)
-                                        try? modelContext.save()
-                                    }
+                                    delete(task)
                                 } label: {
                                     Image(systemName: "trash")
                                         .font(.system(size: 11))
@@ -119,6 +156,22 @@ struct ArchiveSheetView: View {
             }
         }
         .frame(width: 520, height: 420)
+    }
+#endif
+
+    private func restore(_ task: TaskItem) {
+        withAnimation(Theme.springAnimation) {
+            BoardService.restoreTask(task, to: .done, in: project)
+            try? modelContext.save()
+        }
+        appState.showToast("Restored \"\(task.title)\"")
+    }
+
+    private func delete(_ task: TaskItem) {
+        withAnimation(Theme.springAnimation) {
+            BoardService.deleteTask(task, context: modelContext)
+            try? modelContext.save()
+        }
     }
 
     private func clearAllArchived() {

@@ -10,6 +10,60 @@ struct FilterBarView: View {
         BoardService.allTags(in: project)
     }
 
+#if os(iOS)
+    var body: some View {
+        @Bindable var state = appState
+
+        HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass")
+                .foregroundStyle(.secondary)
+                .accessibilityHidden(true)
+            TextField("Search tasks", text: $state.filter.searchText)
+                .focused($isSearchFocused)
+                .submitLabel(.search)
+                .onSubmit { isSearchFocused = false }
+
+            if !appState.filter.searchText.isEmpty {
+                Button("Clear search", systemImage: "xmark.circle.fill") {
+                    appState.filter.searchText = ""
+                }
+                .labelStyle(.iconOnly)
+                .foregroundStyle(.secondary)
+                .frame(minWidth: 44, minHeight: 44)
+            }
+
+            Menu {
+                Picker("Priority", selection: $state.filter.priority) {
+                    Text("All Priorities").tag(nil as TaskPriority?)
+                    ForEach(TaskPriority.allCases.reversed()) { priority in
+                        Label(priority.title, systemImage: priority.symbolName).tag(priority as TaskPriority?)
+                    }
+                }
+                if !availableTags.isEmpty {
+                    Picker("Tag", selection: $state.filter.tag) {
+                        Text("All Tags").tag(nil as String?)
+                        ForEach(availableTags, id: \.self) { tag in
+                            Text("#\(tag)").tag(tag as String?)
+                        }
+                    }
+                }
+                if appState.filter.isActive {
+                    Button("Clear Filters", systemImage: "xmark.circle") {
+                        appState.filter.clear()
+                    }
+                }
+            } label: {
+                Label("Filters", systemImage: "line.3.horizontal.decrease.circle")
+                    .labelStyle(.iconOnly)
+                    .foregroundStyle(appState.filter.priority != nil || appState.filter.tag != nil ? Color.accentColor : .secondary)
+                    .frame(minWidth: 44, minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+        }
+        .padding(.leading, 12)
+        .background(Theme.controlBackground, in: RoundedRectangle(cornerRadius: 10))
+    }
+#else
     var body: some View {
         @Bindable var state = appState
 
@@ -191,4 +245,5 @@ struct FilterBarView: View {
         }
         .buttonStyle(.plain)
     }
+#endif
 }

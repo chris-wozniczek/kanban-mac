@@ -1,7 +1,11 @@
 import Foundation
 import SwiftData
 import XCTest
+#if os(macOS)
 @testable import KanbanMac
+#else
+@testable import KanbanIOS
+#endif
 
 @MainActor
 final class KanbanMacTests: XCTestCase {
@@ -268,6 +272,53 @@ final class KanbanMacTests: XCTestCase {
         XCTAssertTrue(markdown.contains("## Archived (1)"))
         XCTAssertTrue(markdown.contains("- [x] **Buy domain** [Low]"))
     }
+
+#if os(iOS)
+    func testExportRequestsContainDocumentDataAndFilename() throws {
+        let state = AppState()
+        let project = Project(name: "Mobile Board")
+        context.insert(project)
+        _ = BoardService.createTask(in: project, title: "Release", column: .done, context: context)
+
+        XCTAssertFalse(state.isExportPresented)
+        XCTAssertNil(state.pendingExport)
+
+        state.exportProjectAsJSON(project)
+        let json = try XCTUnwrap(state.pendingExport)
+        XCTAssertTrue(state.isExportPresented)
+        XCTAssertEqual(json.filename, "mobile-board.json")
+        XCTAssertEqual(json.contentType, .json)
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        let payload = try decoder.decode(ExportPayload.self, from: json.document.data)
+        XCTAssertEqual(payload.projects.map(\.name), ["Mobile Board"])
+        XCTAssertEqual(payload.projects.first?.tasks.map(\.title), ["Release"])
+
+        state.finishExport(.success(URL(fileURLWithPath: "/mobile-board.json")))
+        XCTAssertNil(state.pendingExport)
+        XCTAssertEqual(state.toastMessage, "Exported Mobile Board as JSON")
+
+        state.exportProjectAsMarkdown(project)
+        let markdown = try XCTUnwrap(state.pendingExport)
+        XCTAssertEqual(markdown.filename, "mobile-board.md")
+        XCTAssertEqual(String(decoding: markdown.document.data, as: UTF8.self),
+                       ExportService.exportMarkdown(project: project, includeArchived: true))
+    }
+
+    func testEmptyExportAndSaveFailure() throws {
+        let state = AppState()
+        state.exportAllAsJSON([])
+
+        let request = try XCTUnwrap(state.pendingExport)
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        XCTAssertTrue(try decoder.decode(ExportPayload.self, from: request.document.data).projects.isEmpty)
+
+        state.finishExport(.failure(CocoaError(.fileWriteNoPermission)))
+        XCTAssertNil(state.pendingExport)
+        XCTAssertTrue(state.toastMessage?.hasPrefix("Could not save file:") == true)
+    }
+#endif
 
     func testSampleDataSeederIsIdempotent() throws {
         let firstRun = SampleDataSeeder.seedIfNeeded(context: context)

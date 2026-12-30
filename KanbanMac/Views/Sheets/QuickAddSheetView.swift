@@ -28,6 +28,52 @@ struct QuickAddSheetView: View {
         BoardService.parseTagString(tagsText)
     }
 
+#if os(iOS)
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("Task") {
+                    TextField("Title", text: $title)
+                        .focused($isTitleFocused)
+                        .onSubmit(createTask)
+                    Picker("Status", selection: $column) {
+                        ForEach(KanbanColumn.allCases) { option in
+                            Text(option.title).tag(option)
+                        }
+                    }
+                    Picker("Priority", selection: $priority) {
+                        ForEach(TaskPriority.allCases) { option in
+                            Label(option.title, systemImage: option.symbolName).tag(option)
+                        }
+                    }
+                    Toggle("Due Date", isOn: $hasDueDate)
+                    if hasDueDate {
+                        DatePicker("Date", selection: $dueDate, displayedComponents: .date)
+                    }
+                    TextField("Tags (comma or space separated)", text: $tagsText)
+                }
+                Section("Notes (Markdown)") {
+                    TextEditor(text: $notes)
+                        .frame(minHeight: 100)
+                        .accessibilityLabel("Markdown notes")
+                }
+            }
+            .scrollDismissesKeyboard(.interactively)
+            .navigationTitle("New Task")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Add Task", action: createTask)
+                        .disabled(title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                }
+            }
+            .onAppear { isTitleFocused = true }
+        }
+    }
+#else
     var body: some View {
         VStack(spacing: 0) {
             // Header
@@ -243,6 +289,7 @@ struct QuickAddSheetView: View {
                     .strokeBorder(Theme.hairlineBorder, lineWidth: 1)
             )
     }
+#endif
 
     private func createTask() {
         let cleaned = title.trimmingCharacters(in: .whitespacesAndNewlines)

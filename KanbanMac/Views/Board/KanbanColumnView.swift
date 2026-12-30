@@ -19,6 +19,51 @@ struct KanbanColumnView: View {
         BoardService.orderedTasks(in: project, column: column).count
     }
 
+#if os(iOS)
+    var body: some View {
+        ScrollView {
+            LazyVStack(spacing: 8) {
+                if tasks.isEmpty {
+                    emptyColumnPlaceholder
+                }
+                ForEach(tasks) { task in
+                    TaskCardView(task: task, project: project)
+                }
+            }
+            .padding(4)
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .safeAreaInset(edge: .bottom, spacing: 8) {
+            if isInlineAdding {
+                InlineTaskAddView(project: project, column: column) {
+                    isInlineAdding = false
+                }
+                .padding(4)
+            } else {
+                HStack {
+                    Button {
+                        isInlineAdding = true
+                    } label: {
+                        Label("Add a card", systemImage: "plus")
+                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+
+                    if column == .done && totalColumnCount > 0 {
+                        Button("Archive Done", systemImage: "archivebox") {
+                            archiveDoneTasks()
+                        }
+                        .labelStyle(.iconOnly)
+                        .frame(minWidth: 44, minHeight: 44)
+                    }
+                }
+                .padding(.horizontal, 12)
+                .background(Theme.columnBackground, in: RoundedRectangle(cornerRadius: 10))
+            }
+        }
+    }
+#else
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             // Subtle Jira/Trello top status accent bar
@@ -183,13 +228,19 @@ struct KanbanColumnView: View {
             .help("Add task to \(column.title)")
         }
     }
+#endif
 
     private var emptyColumnPlaceholder: some View {
         VStack(spacing: 6) {
             Image(systemName: column.systemImage)
                 .font(.system(size: 18, weight: .light))
                 .foregroundStyle(.quaternary)
-            Text(appState.filter.isActive ? "No matching tasks" : "Drop a card here")
+#if os(iOS)
+            let emptyMessage = "No tasks in \(column.title)"
+#else
+            let emptyMessage = "Drop a card here"
+#endif
+            Text(appState.filter.isActive ? "No matching tasks" : emptyMessage)
                 .font(.system(size: 11.5))
                 .foregroundStyle(.tertiary)
         }
@@ -202,6 +253,7 @@ struct KanbanColumnView: View {
         )
     }
 
+#if os(macOS)
     private func handleDrop(items: [String], before targetTaskID: UUID?) -> Bool {
         guard let rawID = items.first,
               let draggedID = UUID(uuidString: rawID),
@@ -218,6 +270,7 @@ struct KanbanColumnView: View {
         appState.draggingTaskID = nil
         return true
     }
+#endif
 
     private func archiveDoneTasks() {
         let count = withAnimation(Theme.springAnimation) {

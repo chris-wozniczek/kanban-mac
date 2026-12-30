@@ -1,4 +1,6 @@
+#if os(macOS)
 import AppKit
+#endif
 import Foundation
 import Observation
 import SwiftData
@@ -20,6 +22,10 @@ public final class AppState {
     public var searchFocusTrigger: Int = 0
     public var draggingTaskID: UUID?
     public var toastMessage: String?
+#if os(iOS)
+    var pendingExport: ExportRequest?
+    var isExportPresented = false
+#endif
 
     private var toastDismissTask: Task<Void, Never>?
 
@@ -63,7 +69,7 @@ public final class AppState {
     public func exportProjectAsJSON(_ project: Project) {
         do {
             let data = try ExportService.exportJSON(projects: [project])
-            presentSavePanel(
+            presentExport(
                 defaultName: "\(sanitizedFilename(project.name)).json",
                 contentType: .json,
                 data: data,
@@ -77,7 +83,7 @@ public final class AppState {
     public func exportAllAsJSON(_ projects: [Project]) {
         do {
             let data = try ExportService.exportJSON(projects: projects)
-            presentSavePanel(
+            presentExport(
                 defaultName: "kanban-export.json",
                 contentType: .json,
                 data: data,
@@ -91,7 +97,7 @@ public final class AppState {
     public func exportProjectAsMarkdown(_ project: Project) {
         let markdown = ExportService.exportMarkdown(project: project, includeArchived: true)
         guard let data = markdown.data(using: .utf8) else { return }
-        presentSavePanel(
+        presentExport(
             defaultName: "\(sanitizedFilename(project.name)).md",
             contentType: UTType(filenameExtension: "md") ?? .plainText,
             data: data,
@@ -99,12 +105,13 @@ public final class AppState {
         )
     }
 
-    private func presentSavePanel(
+    private func presentExport(
         defaultName: String,
         contentType: UTType,
         data: Data,
         successMessage: String
     ) {
+#if os(macOS)
         let panel = NSSavePanel()
         panel.nameFieldStringValue = defaultName
         panel.allowedContentTypes = [contentType]
@@ -117,7 +124,30 @@ public final class AppState {
                 showToast("Could not save file: \(error.localizedDescription)")
             }
         }
+#else
+        pendingExport = ExportRequest(
+            document: ExportDocument(data: data),
+            filename: defaultName,
+            contentType: contentType,
+            successMessage: successMessage
+        )
+        isExportPresented = true
+#endif
     }
+
+#if os(iOS)
+    func finishExport(_ result: Result<URL, Error>) {
+        defer { pendingExport = nil }
+        switch result {
+        case .success:
+            if let message = pendingExport?.successMessage {
+                showToast(message)
+            }
+        case .failure(let error):
+            showToast("Could not save file: \(error.localizedDescription)")
+        }
+    }
+#endif
 
     private func sanitizedFilename(_ name: String) -> String {
         let allowed = CharacterSet.alphanumerics.union(CharacterSet(charactersIn: "-_ "))
@@ -129,3 +159,34 @@ public final class AppState {
         return collapsed.isEmpty ? "project" : collapsed
     }
 }
+
+#if os(iOS)
+struct ExportRequest {
+    let document: ExportDocument
+    let filename: String
+    let contentType: UTType
+    let successMessage: String
+}
+
+struct ExportDocument: FileDocument {
+    static var readableContentTypes: [UTType] {
+        [.json, UTType(filenameExtension: "md") ?? .plainText]
+    }
+    let data: Data
+
+    init(data: Data) {
+        self.data = data
+    }
+
+    init(configuration: ReadConfiguration) throws {
+        guard let data = configuration.file.regularFileContents else {
+            throw CocoaError(.fileReadCorruptFile)
+        }
+        self.data = data
+    }
+
+    func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
+        FileWrapper(regularFileWithContents: data)
+    }
+}
+#endif

@@ -22,6 +22,58 @@ struct ProjectEditorSheet: View {
         self._iconName = State(initialValue: projectToEdit?.iconName ?? "rectangle.3.group")
     }
 
+#if os(iOS)
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("Project") {
+                    TextField("Project name", text: $name)
+                        .focused($isNameFocused)
+                        .onSubmit(save)
+                    Picker("Color", selection: $colorHex) {
+                        ForEach(ProjectPalette.colors, id: \.hex) { entry in
+                            Label(entry.name, systemImage: "circle.fill")
+                                .foregroundStyle(Color(hex: entry.hex))
+                                .tag(entry.hex)
+                        }
+                    }
+                }
+                Section("Icon") {
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 44))], spacing: 8) {
+                        ForEach(ProjectPalette.icons, id: \.self) { symbol in
+                            Button {
+                                iconName = symbol
+                            } label: {
+                                Image(systemName: symbol)
+                                    .frame(maxWidth: .infinity, minHeight: 44)
+                                    .background(
+                                        iconName == symbol ? Color(hex: colorHex).opacity(0.20) : Theme.controlBackground,
+                                        in: RoundedRectangle(cornerRadius: 8)
+                                    )
+                                    .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(symbol.replacingOccurrences(of: ".", with: " "))
+                            .accessibilityAddTraits(iconName == symbol ? .isSelected : [])
+                        }
+                    }
+                }
+            }
+            .scrollDismissesKeyboard(.interactively)
+            .navigationTitle(projectToEdit == nil ? "New Project" : "Edit Project")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save", action: save)
+                        .disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                }
+            }
+        }
+    }
+#else
     var body: some View {
         VStack(spacing: 0) {
             HStack {
@@ -162,6 +214,7 @@ struct ProjectEditorSheet: View {
             isNameFocused = true
         }
     }
+#endif
 
     private func save() {
         let cleaned = name.trimmingCharacters(in: .whitespacesAndNewlines)
